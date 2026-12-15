@@ -1,0 +1,8 @@
+{
+  "name": "AEGIS OS",
+  "version": "3.0.0",
+  "type": "Educational user-space OS monitoring and algorithm simulation platform",
+  "description": "Live host telemetry, adaptive statistical anomaly detection, process insights, SQLite persistence, OS algorithm laboratories, network and I/O counters, read-only file integrity checks, and controlled recovery experiments.",
+  "python": ">=3.10",
+  "entrypoint": "run.py"
+}

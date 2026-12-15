@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AEGIS OS 3.0 — System Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">A</div><div><b>AEGIS<span>OS</span></b><small>SYSTEM INTELLIGENCE</small></div></div>
+    <div class="side-label">WORKSPACE</div>
+    <button class="nav active" data-view="overview"><i>◫</i> Overview <span class="nav-dot"></span></button>
+    <button class="nav" data-view="processes"><i>▤</i> Processes</button>
+    <button class="nav" data-view="incidents"><i>⌁</i> Incidents <span id="incidentBadge" class="count">0</span></button>
+    <button class="nav" data-view="lab"><i>⌘</i> Recovery Lab</button>
+    <button class="nav" data-view="oslab"><i>▦</i> OS Algorithm Labs</button>
+    <button class="nav" data-view="network"><i>⌁</i> Network & I/O</button>
+    <button class="nav" data-view="security"><i>⛨</i> Security Center</button>
+    <button class="nav" data-view="diagnostics"><i>◈</i> Diagnostics</button>
+    <div class="side-bottom">
+      <div class="vm-card"><div class="pulse"></div><div><b>Protection active</b><small>Monitoring local host</small></div></div>
+      <div class="user-row"><div class="avatar">AG</div><div><b>AEGIS Agent</b><small>Local session</small></div><span class="online"></span></div>
+      <small class="side-version">AEGIS OS · BUILD 3.0.0</small>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><div class="crumb">WORKSPACE <span>/</span> <b id="pageName">OVERVIEW</b></div><h1 id="pageTitle">System overview</h1><p id="pageSub">Real-time visibility. Explainable intelligence. Safer recovery.</p></div>
+      <div class="top-actions"><div class="live-pill"><span></span> LIVE MONITORING</div><button class="icon-btn" id="refreshBtn" title="Refresh">↻</button><a class="export-btn" href="/api/export.csv">↓ <span>Export report</span></a></div>
+    </header>
+    <section id="overviewView" class="view">
+      <div class="hero"><div><div class="eyebrow"><span class="spark">✦</span> AEGIS INTELLIGENCE ENGINE</div><h2>Your system,<br><em>under control.</em></h2><p>Continuous health monitoring and early warning signals<br>to help you stay ahead of resource pressure.</p></div><div class="health-ring" id="healthRing"><div><strong id="healthScore">--</strong><small>HEALTH<br>SCORE</small></div></div><div class="hero-orbit"></div></div>
+      <div class="section-head"><div><h3>System telemetry</h3><p>Live host resource utilization</p></div><span class="updated" id="lastUpdated">Waiting for telemetry…</span></div>
+      <div class="metric-grid">
+        <article class="metric-card"><div class="metric-top"><span>CPU LOAD</span><span class="metric-icon cyan">⌁</span></div><div class="metric-value"><b id="cpuVal">--</b><small>%</small></div><div class="meter"><span id="cpuBar"></span></div><div class="metric-foot"><span>Processor utilization</span><b id="cpuState">—</b></div></article>
+        <article class="metric-card"><div class="metric-top"><span>MEMORY</span><span class="metric-icon violet">▦</span></div><div class="metric-value"><b id="memVal">--</b><small>%</small></div><div class="meter"><span id="memBar"></span></div><div class="metric-foot"><span id="memDetail">—</span><b id="memState">—</b></div></article>
+        <article class="metric-card"><div class="metric-top"><span>DISK USAGE</span><span class="metric-icon amber">◫</span></div><div class="metric-value"><b id="diskVal">--</b><small>%</small></div><div class="meter"><span id="diskBar"></span></div><div class="metric-foot"><span>Root volume</span><b id="diskState">—</b></div></article>
+        <article class="metric-card"><div class="metric-top"><span>ACTIVE PROCESSES</span><span class="metric-icon green">⌘</span></div><div class="metric-value"><b id="procVal">--</b></div><div class="metric-foot process-foot"><span>Host process inventory</span><b class="live-text">LIVE</b></div></article>
+      </div>
+      <div class="content-grid">
+        <article class="panel chart-panel"><div class="panel-head"><div><h3>Resource activity</h3><p>Recent utilization · rolling samples</p></div><div class="legend"><span><i class="dot cpu-dot"></i>CPU</span><span><i class="dot mem-dot"></i>Memory</span></div></div><div class="chart-wrap"><canvas id="trendChart"></canvas></div></article>
+        <article class="panel"><div class="panel-head"><div><h3>System profile</h3><p>Host environment</p></div><span class="tiny-tag">HOST</span></div><div class="profile-list"><div><span>Platform</span><b id="platform">—</b></div><div><span>Architecture</span><b id="arch">—</b></div><div><span>Uptime</span><b id="uptime">—</b></div><div><span>Memory capacity</span><b id="capacity">—</b></div><div><span>Available memory</span><b id="available">—</b></div></div></article>
+      </div>
+      <div class="content-grid lower-grid">
+        <article class="panel"><div class="panel-head"><div><h3>Intelligence feed</h3><p>Latest system signals and recommendations</p></div><button class="text-btn" data-goto="incidents">View all →</button></div><div id="feedList" class="feed-list"><div class="empty">Collecting initial telemetry…</div></div></article>
+        <article class="panel lab-teaser"><div class="lab-glow"></div><div class="eyebrow">CONTROLLED EXPERIMENT</div><h3>Test the recovery engine.</h3><p>Run a bounded memory-growth workload and observe how AEGIS detects resource trends.</p><button class="primary-btn" data-goto="lab">Open recovery lab <span>→</span></button><small>Safe demo workload · 128 MB cap</small></article>
+      </div>
+    </section>
+    <section id="processesView" class="view hidden">
+      <div class="section-head"><div><h3>Process intelligence</h3><p>Largest visible processes by resident memory</p></div><button class="soft-btn" id="processRefresh">↻ Refresh processes</button></div>
+      <article class="panel table-panel"><div class="table-toolbar"><div class="searchbox">⌕ <input id="processSearch" placeholder="Search process or PID…"></div><span id="processCount" class="tiny-tag">0 PROCESSES</span></div><div class="table-scroll"><table><thead><tr><th>PROCESS</th><th>PID</th><th>USER</th><th>STATUS</th><th>CPU</th><th>MEMORY</th><th>RISK</th></tr></thead><tbody id="processRows"><tr><td colspan="7" class="empty">Loading process inventory…</td></tr></tbody></table></div><div class="table-note">Some process details may be hidden by operating-system permissions.</div></article>
+    </section>
+    <section id="incidentsView" class="view hidden">
+      <div class="section-head"><div><h3>Incident intelligence</h3><p>Explainable alerts generated from system telemetry</p></div><span class="tiny-tag">RULE-BASED ENGINE</span></div>
+      <div class="notice"><b>Detection note</b><span>These are investigation signals, not proof of a memory leak, hardware fault, or security compromise.</span></div>
+      <div id="incidentRows" class="incident-list"><div class="panel empty">No incidents recorded yet.</div></div>
+    </section>
+    <section id="labView" class="view hidden">
+      <div class="lab-banner"><div><div class="eyebrow">AEGIS CONTROLLED ENVIRONMENT</div><h2>Recovery <em>laboratory.</em></h2><p>Reproduce a bounded memory-growth pattern, inspect the telemetry, then stop the test workload safely.</p></div><div class="lab-icon">⌘</div></div>
+      <div class="lab-grid"><article class="panel lab-control"><div class="panel-head"><div><h3>Memory growth simulation</h3><p>Isolated demo child process</p></div><span id="labStatus" class="status-chip">STOPPED</span></div><div class="lab-stat"><strong>128</strong><span>MB maximum allocation</span></div><div class="lab-track"><span></span></div><p class="muted">The simulator allocates memory gradually, up to a fixed 128 MB cap. It does not modify system settings or touch other processes.</p><div class="lab-actions"><button id="labStart" class="primary-btn">▶ Start simulation</button><button id="labStop" class="soft-btn" disabled>■ Stop workload</button></div><div id="labMessage" class="lab-message">Ready for a controlled experiment.</div></article>
+      <article class="panel"><div class="panel-head"><div><h3>Recovery protocol</h3><p>Human-approved response workflow</p></div></div><div class="protocol"><div class="protocol-step"><i>01</i><div><b>Detect</b><small>Identify abnormal resource trends.</small></div><span>READY</span></div><div class="protocol-step"><i>02</i><div><b>Assess</b><small>Review process and system context.</small></div><span>READY</span></div><div class="protocol-step"><i>03</i><div><b>Recommend</b><small>Choose a safe, reversible action.</small></div><span>READY</span></div><div class="protocol-step"><i>04</i><div><b>Verify</b><small>Measure whether pressure declines.</small></div><span>READY</span></div></div></article></div>
+      <div class="notice warning-note"><b>Safety by design</b><span>AEGIS does not terminate arbitrary processes or restart system services. Recovery actions remain recommendations; only the built-in lab workload can be stopped from this interface.</span></div>
+    </section>
+    <section id="diagnosticsView" class="view hidden">
+      <div class="section-head"><div><h3>Platform diagnostics</h3><p>Backend, monitor, detector and persistent storage status</p></div><button class="soft-btn" id="diagnosticsRefresh">↻ Run checks</button></div>
+      <div class="metric-grid"><article class="metric-card"><div class="metric-top"><span>API SERVICE</span><span class="metric-icon green">●</span></div><div class="metric-value"><b id="diagApi">—</b></div><div class="metric-foot"><span>Local FastAPI service</span></div></article><article class="metric-card"><div class="metric-top"><span>DATABASE</span><span class="metric-icon cyan">▤</span></div><div class="metric-value"><b id="diagDb">—</b></div><div class="metric-foot"><span>SQLite persistence</span></div></article><article class="metric-card"><div class="metric-top"><span>SAMPLES STORED</span><span class="metric-icon violet">⌁</span></div><div class="metric-value"><b id="diagSamples">—</b></div><div class="metric-foot"><span>Historical telemetry records</span></div></article><article class="metric-card"><div class="metric-top"><span>INCIDENTS STORED</span><span class="metric-icon amber">!</span></div><div class="metric-value"><b id="diagIncidents">—</b></div><div class="metric-foot"><span>Persisted alert records</span></div></article></div>
+      <article class="panel" style="margin-top:18px"><div class="panel-head"><div><h3>Diagnostic details</h3><p>Local database and intelligence configuration</p></div><span class="tiny-tag">AEGIS 3.0</span></div><div class="profile-list"><div><span>Monitoring engine</span><b id="diagMonitor">—</b></div><div><span>Anomaly engine</span><b id="diagDetector">—</b></div><div><span>Host platform</span><b id="diagPlatform">—</b></div><div><span>Database file</span><b id="diagPath">—</b></div><div><span>Retention policy</span><b id="diagRetention">—</b></div></div></article>
+      <div class="notice"><b>Interpretation</b><span>Adaptive detection uses rolling median/MAD statistics alongside explicit safety thresholds. It is not a trained machine-learning model and its alerts require human review.</span></div>
+    </section>
+
+    <section id="oslabView" class="view hidden">
+      <div class="lab-banner"><div><div class="eyebrow">OPERATING SYSTEMS LABORATORY</div><h2>Explore the <em>OS core.</em></h2><p>Run classic operating-system algorithms with editable inputs. All experiments are isolated simulations and do not change host processes or disks.</p></div><div class="lab-icon">▦</div></div>
+      <div class="oslab-grid">
+        <article class="panel"><div class="panel-head"><div><h3>CPU Scheduling Simulator</h3><p>FCFS · SJF · SRTF · Priority · Round Robin</p></div><span class="tiny-tag">CPU</span></div>
+          <label>Algorithm<select id="cpuAlgo"><option value="fcfs">FCFS</option><option value="sjf">Shortest Job First</option><option value="srtf">Shortest Remaining Time</option><option value="priority">Priority (lower number first)</option><option value="rr">Round Robin</option></select></label>
+          <label>Time quantum (Round Robin)<input id="cpuQuantum" type="number" min="1" value="2"></label>
+          <label>Processes JSON<textarea id="cpuInput" rows="5">[{"name":"P1","arrival":0,"burst":5,"priority":2},{"name":"P2","arrival":1,"burst":3,"priority":1},{"name":"P3","arrival":2,"burst":8,"priority":3},{"name":"P4","arrival":3,"burst":6,"priority":2}]</textarea></label>
+          <button class="primary-btn" data-runlab="cpu">Run scheduler →</button><div id="cpuGantt" class="gantt-wrap"></div><pre id="cpuResult" class="lab-result">Results will appear here.</pre>
+        </article>
+        <article class="panel"><div class="panel-head"><div><h3>Memory & Page Replacement</h3><p>FIFO · LRU · Optimal</p></div><span class="tiny-tag">MEMORY</span></div>
+          <label>Algorithm<select id="pageAlgo"><option value="fifo">FIFO</option><option value="lru" selected>LRU</option><option value="optimal">Optimal</option></select></label>
+          <label>Frame count<input id="pageFrames" type="number" min="1" max="10" value="3"></label>
+          <label>Page reference string<input id="pageRefs" value="7,0,1,2,0,3,0,4,2,3,0,3,2"></label>
+          <button class="primary-btn" data-runlab="memory">Run replacement →</button><pre id="memoryResult" class="lab-result">Results will appear here.</pre>
+        </article>
+        <article class="panel"><div class="panel-head"><div><h3>Deadlock Avoidance</h3><p>Banker's safety algorithm</p></div><span class="tiny-tag">DEADLOCK</span></div>
+          <label>Allocation matrix<textarea id="bankAlloc" rows="3">[[0,1,0],[2,0,0],[3,0,2],[2,1,1],[0,0,2]]</textarea></label>
+          <label>Maximum matrix<textarea id="bankMax" rows="3">[[7,5,3],[3,2,2],[9,0,2],[2,2,2],[4,3,3]]</textarea></label>
+          <label>Available resources<input id="bankAvail" value="3,3,2"></label>
+          <button class="primary-btn" data-runlab="banker">Check safe state →</button><pre id="bankerResult" class="lab-result">Results will appear here.</pre>
+        </article>
+        <article class="panel"><div class="panel-head"><div><h3>Disk Scheduling</h3><p>FCFS · SSTF · SCAN · C-SCAN · LOOK · C-LOOK</p></div><span class="tiny-tag">I/O</span></div>
+          <label>Algorithm<select id="diskAlgo"><option>fcfs</option><option selected>sstf</option><option>scan</option><option>cscan</option><option>look</option><option>clook</option></select></label>
+          <label>Request queue<input id="diskReq" value="98,183,37,122,14,124,65,67"></label>
+          <div class="field-row"><label>Initial head<input id="diskHead" type="number" value="53"></label><label>Disk size<input id="diskSize" type="number" value="200"></label></div>
+          <label>Direction<select id="diskDir"><option value="right">Right</option><option value="left">Left</option></select></label>
+          <button class="primary-btn" data-runlab="disk">Run disk scheduler →</button><pre id="diskResult" class="lab-result">Results will appear here.</pre>
+        </article>
+        <article class="panel"><div class="panel-head"><div><h3>File Allocation Simulator</h3><p>Contiguous · Linked · Indexed</p></div><span class="tiny-tag">FILESYSTEM</span></div>
+          <label>Allocation method<select id="fileAlgo"><option value="contiguous">Contiguous</option><option value="linked">Linked</option><option value="indexed" selected>Indexed</option></select></label>
+          <label>Disk blocks<input id="fileBlocks" type="number" value="32" min="1" max="500"></label>
+          <label>Reserved blocks (optional, comma-separated)<input id="fileReserved" value=""></label>
+          <label>Files JSON<textarea id="fileInput" rows="4">[{"name":"kernel.bin","size":5},{"name":"shell.bin","size":4},{"name":"logs.dat","size":7},{"name":"config.sys","size":2}]</textarea></label>
+          <button class="primary-btn" data-runlab="files">Simulate allocation →</button><pre id="filesResult" class="lab-result">Results will appear here.</pre>
+        </article>
+        <article class="panel lab-explainer"><div class="eyebrow">LEARNING MODE</div><h3>What these labs demonstrate</h3><p>Each simulator calculates algorithm outputs from the input you provide. Use the same workload across algorithms to compare their behavior and discuss trade-offs in your project defense.</p><div class="profile-list"><div><span>CPU metrics</span><b>Waiting · Turnaround · Response</b></div><div><span>Memory metrics</span><b>Hits · Page faults · Fault rate</b></div><div><span>Deadlock output</span><b>Need matrix · Safe sequence</b></div><div><span>Disk metrics</span><b>Seek order · Head movement</b></div><div><span>File system output</span><b>Block map · Free space</b></div></div></article>
+      </div>
+      <div class="notice warning-note"><b>Simulation boundary</b><span>These are educational models, not kernel-level scheduling or real disk formatting. No host files, partitions, processes, or system settings are modified.</span></div>
+    </section>
+    <section id="networkView" class="view hidden">
+      <div class="section-head"><div><h3>Network & I/O telemetry</h3><p>Host network counters and disk I/O totals since boot</p></div><button class="soft-btn" id="networkRefresh">↻ Refresh telemetry</button></div>
+      <div class="metric-grid"><article class="metric-card"><div class="metric-top"><span>BYTES SENT</span><span class="metric-icon cyan">↑</span></div><div class="metric-value"><b id="netSent">—</b></div><div class="metric-foot"><span>Network total</span></div></article><article class="metric-card"><div class="metric-top"><span>BYTES RECEIVED</span><span class="metric-icon violet">↓</span></div><div class="metric-value"><b id="netRecv">—</b></div><div class="metric-foot"><span>Network total</span></div></article><article class="metric-card"><div class="metric-top"><span>DISK READ</span><span class="metric-icon green">↙</span></div><div class="metric-value"><b id="ioRead">—</b></div><div class="metric-foot"><span>Bytes read since boot</span></div></article><article class="metric-card"><div class="metric-top"><span>DISK WRITTEN</span><span class="metric-icon amber">↗</span></div><div class="metric-value"><b id="ioWrite">—</b></div><div class="metric-foot"><span>Bytes written since boot</span></div></article></div>
+      <article class="panel"><div class="panel-head"><div><h3>Host system details</h3><p>Runtime and hardware environment</p></div><span class="tiny-tag">LOCAL HOST</span></div><div class="profile-list" id="systemDetails"><div><span>Loading</span><b>—</b></div></div></article>
+      <div class="notice"><b>Privacy</b><span>Only aggregate byte counters and basic host metadata are shown. AEGIS does not capture packet contents, passwords, or browsing activity.</span></div>
+    </section>
+    <section id="securityView" class="view hidden">
+      <div class="section-head"><div><h3>File integrity monitor</h3><p>Read-only SHA-256 baseline verification for the project watched/ folder</p></div><span class="tiny-tag">LOCAL SECURITY</span></div>
+      <div class="notice"><b>Scope limit</b><span>For safety, scanning is restricted to AEGIS_OS/watched/. Place non-sensitive sample files in that folder. Files are only read, never changed or deleted.</span></div>
+      <div class="metric-grid"><article class="metric-card"><div class="metric-top"><span>BASELINE FILES</span><span class="metric-icon cyan">▤</span></div><div class="metric-value"><b id="baselineCount">—</b></div><div class="metric-foot"><span>Saved SHA-256 entries</span></div></article><article class="metric-card"><div class="metric-top"><span>LAST VERIFICATION</span><span class="metric-icon green">✓</span></div><div class="metric-value"><b id="integrityStatus">—</b></div><div class="metric-foot"><span id="integritySummary">Not yet checked</span></div></article></div>
+      <article class="panel"><div class="panel-head"><div><h3>Integrity actions</h3><p>Create a baseline, then verify files after changes</p></div></div><div class="lab-actions"><button id="baselineBtn" class="primary-btn">Create / update baseline</button><button id="verifyBtn" class="soft-btn">Verify integrity</button><a class="export-btn" href="/api/backup">↓ Backup SQLite</a></div><pre id="securityResult" class="lab-result">No scan performed yet.</pre></article>
+      <div class="notice warning-note"><b>Important</b><span>A changed hash means file content differs from the saved baseline. It does not automatically mean malware or compromise.</span></div>
+    </section>
+    <footer>AEGIS OS <span>·</span> INTELLIGENT SYSTEM RESILIENCE <span class="footer-right">LOCAL INSTANCE · 127.0.0.1</span></footer>
+  </main>
+</div>
+<div id="toast" class="toast"></div>
+<script src="/static/app.js"></script>
+</body></html>
